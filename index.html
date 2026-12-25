@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanya Shree S — Beyond the Interface</title>
+  <meta name="description" content="Creative developer and UI/UX designer building full-stack applications, AI-powered tools and thoughtful digital experiences." />
+  <meta name="theme-color" content="#101114" />
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tanya Shree S — Beyond the Interface" />
+  <meta property="og:description" content="Creative developer and UI/UX designer building full-stack applications, AI-powered tools and thoughtful digital experiences." />
+
+  <!-- Inline SVG Favicon Placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101114'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23547BFF' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='12' font-weight='700' fill='%23F1EFE8'%3ETS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk, DM Sans, DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Minimal Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Persistent Far-Left Vertical Chapter Progress Indicator (Wide Desktop) -->
+  <button type="button" class="chapter-indicator" id="chapterIndicator" aria-label="Active chapter progress — click to advance to next chapter">
+    <div class="chapter-track" aria-hidden="true">
+      <div class="chapter-track-fill" id="chapterTrackFill"></div>
+      <span class="chapter-active-dot" id="chapterActiveDot"></span>
+    </div>
+    <div class="chapter-readout">
+      <span class="chapter-num mono-label" id="chapterNum">01</span>
+      <span class="chapter-name mono-label" id="chapterLabel">THE INTRODUCTION</span>
+    </div>
+  </button>
+
+  <!-- Restrained Desktop Pointer Cursor (hidden on touch/reduced-motion) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"></span>
+  </div>
+
+  <!-- Minimal Editorial Top Navigation -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Tanya Shree S — Home">
+        <span class="brand-monogram">TS</span>
+        <span class="brand-text">Tanya Shree S</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-item" data-section="about">
+          <span class="nav-index">01</span>
+          <span>About</span>
+        </a>
+        <a href="#expertise" class="nav-item" data-section="expertise">
+          <span class="nav-index">02</span>
+          <span>Expertise</span>
+        </a>
+        <a href="#work" class="nav-item" data-section="work">
+          <span class="nav-index">03</span>
+          <span>Work</span>
+        </a>
+        <a href="#lab" class="nav-item" data-section="lab">
+          <span class="nav-index">04</span>
+          <span>Lab</span>
+        </a>
+        <a href="#contact" class="nav-item" data-section="contact">
+          <span class="nav-index">05</span>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="nav-resume-btn magnetic-btn" id="btnResumeTrigger">
+          <span>Resume</span>
+          <span class="resume-status-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileNavOverlay" aria-label="Open navigation menu">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <span class="mono-label">NAVIGATION // INDEX</span>
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close navigation menu">CLOSE [ESC]</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile Section Links">
+      <a href="#hero" class="mobile-nav-link"><span>00</span> Hero</a>
+      <a href="#about" class="mobile-nav-link"><span>01</span> About</a>
+      <a href="#expertise" class="mobile-nav-link"><span>02</span> Expertise</a>
+      <a href="#work" class="mobile-nav-link"><span>03</span> Selected Work</a>
+      <a href="#build-loop" class="mobile-nav-link"><span>04</span> The Build Loop</a>
+      <a href="#lab" class="mobile-nav-link"><span>05</span> Interactive Lab</a>
+      <a href="#experience" class="mobile-nav-link"><span>06</span> Experience &amp; Certs</a>
+      <a href="#contact" class="mobile-nav-link"><span>07</span> Contact</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <a href="mailto:tanyashreesm@gmail.com" class="mobile-contact-link">tanyashreesm@gmail.com</a>
+      <div class="mobile-social-links">
+        <a href="https://github.com/Tan-0604" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/tanya-shree-s/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/tanyashree_07/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         CHAPTER 01 — INTRODUCTION (Dark Hero + Upper-Right Ivory Organic Cutout)
+         ===================================================================== -->
+    <section class="section-dark hero-section" id="hero" data-theme-section="dark" data-chapter="01" data-chapter-label="INTRODUCTION">
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <!-- Upper-Right Ivory Organic Surface + Portrait Clipped to Exact Same Flowing Contour -->
+      <div class="hero-ivory-corner hero-seq-3">
+        <svg viewBox="0 0 800 880" preserveAspectRatio="xMaxYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-ivory-svg" role="img" aria-label="Tanya Shree S, Developer and UI/UX Designer">
+          <defs>
+            <clipPath id="heroIvoryClip">
+              <path d="M210,0 L800,0 L800,845 C660,835 555,750 475,655 C390,550 245,515 175,400 C110,295 130,115 210,0 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Large Ivory Organic Shape extending flush to top & right edges and deep down -->
+          <path d="M210,0 L800,0 L800,845 C660,835 555,750 475,655 C390,550 245,515 175,400 C110,295 130,115 210,0 Z" fill="#F1EFE8"/>
+
+          <!-- Subtle Accent Edge Along Flowing Boundary -->
+          <path d="M210,0 C130,115 110,295 175,400 C245,515 390,550 475,655 C555,750 660,835 800,845" stroke="#547BFF" stroke-opacity="0.5" stroke-width="1.5"/>
+
+          <!-- Transparent Portrait Lifted & Centered Inside Upper-Right Ivory Area -->
+          <image
+            href="assets/images/portrait/tanya-portrait.png"
+            x="115"
+            y="-10"
+            width="680"
+            height="820"
+            preserveAspectRatio="xMidYMid meet"
+            clip-path="url(#heroIvoryClip)"
+          />
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <!-- Top Metadata Bar -->
+        <div class="hero-meta-row hero-seq-1">
+          <div class="hero-identity">
+            <span class="mono-label">TANYA SHREE S</span>
+            <span class="meta-divider" aria-hidden="true">/</span>
+            <span class="mono-label muted">B.E. CSE '27</span>
+          </div>
+          <div class="availability-tag">
+            <span class="lime-pulse-dot" aria-hidden="true"></span>
+            <span class="mono-label">OPEN TO INTERNSHIPS &amp; COLLABORATIONS</span>
+          </div>
+        </div>
+
+        <!-- Left Editorial Introduction Area (Dark Background) -->
+        <div class="hero-left-area">
+          <p class="hero-kicker-statement hero-seq-2">
+            <span class="mono-label accent-blue-text">BEYOND THE INTERFACE</span>
+          </p>
+
+          <h1 class="hero-display-title" aria-label="Tanya Shree S.">
+            <span class="title-line-mask"><span class="title-line hero-seq-2">Tanya</span></span>
+            <span class="title-line-mask"><span class="title-line hero-seq-3">Shree <span class="accent-blue">S.</span></span></span>
+          </h1>
+
+          <p class="hero-role-title hero-seq-3">Developer &amp; UI/UX Designer</p>
+
+          <p class="hero-intro hero-seq-4">
+            I learn best by building — bringing together thoughtful UI/UX design, full-stack engineering, and agentic AI systems to create practical, human-centered software.
+          </p>
+
+          <div class="hero-cta-row hero-seq-4">
+            <a href="#work" class="btn-editorial-primary magnetic-btn">
+              <span>Selected Work</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <a href="#build-loop" class="btn-editorial-ghost magnetic-btn">
+              <span>The Build Loop</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Scroll Cue -->
+        <div class="hero-scroll-cue hero-seq-5">
+          <a href="#about" class="scroll-cue-link" aria-label="Scroll to Philosophy section">
+            <span class="mono-label">SCROLL TO EXPLORE</span>
+            <span class="scroll-line-anim" aria-hidden="true"></span>
+          </a>
+          <span class="mono-label muted">CHAPTER 01 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 02 — HOW I THINK (Light Editorial)
+         ===================================================================== -->
+    <section class="section-light editorial-section" id="about" data-theme-section="light" data-chapter="02" data-chapter-label="HOW I THINK">
+      <div class="container">
+        <div class="section-kicker reveal-on-scroll">
+          <span class="mono-label">02 // HOW I THINK</span>
+          <span class="mono-label muted">B.E. COMPUTER SCIENCE &amp; ENGINEERING · 2027</span>
+        </div>
+
+        <p class="story-phrase-reveal reveal-on-scroll" aria-hidden="true">
+          <span class="story-phrase-mask"><span class="story-phrase-text">I THINK IN IDEAS.</span></span>
+        </p>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-lead reveal-on-scroll">
+            <h2 class="editorial-headline">
+              How a tool <span class="underline-blue">feels</span> matters as much as how it runs.
+            </h2>
+
+            <!-- Design <-> Engineering Relationship Diagram -->
+            <div class="dual-axis-diagram" aria-label="Relationship between UI/UX Design and Systems Engineering">
+              <svg viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="axis-svg">
+                <rect x="1" y="1" width="358" height="118" stroke="#171717" stroke-opacity="0.18"/>
+                <circle cx="84" cy="60" r="36" stroke="#547BFF" stroke-width="1.5"/>
+                <circle cx="276" cy="60" r="36" stroke="#171717" stroke-width="1.5"/>
+                <line x1="120" y1="60" x2="240" y2="60" stroke="#171717" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="180" cy="60" r="6" fill="#D7FF64" stroke="#171717" stroke-width="1.5"/>
+                <text x="84" y="64" text-anchor="middle" fill="#171717" font-family="DM Mono, monospace" font-size="10" font-weight="500">FORM</text>
+                <text x="276" y="64" text-anchor="middle" fill="#171717" font-family="DM Mono, monospace" font-size="10" font-weight="500">SYSTEM</text>
+                <text x="180" y="22" text-anchor="middle" fill="#777777" font-family="DM Mono, monospace" font-size="9">PRODUCT CRAFT</text>
+                <text x="180" y="106" text-anchor="middle" fill="#547BFF" font-family="DM Mono, monospace" font-size="9">INTERSECTION</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="philosophy-body reveal-on-scroll">
+            <p class="editorial-para large-para">
+              I'm a developer and UI/UX designer who learns best by building. Most of my time goes into full-stack web apps, AI-powered tools, and local-first Android utilities — plus the occasional experiment in cybersecurity and privacy.
+            </p>
+            <p class="editorial-para quote-para">
+              What makes me different is that I care just as much about how a tool feels to use as how it runs under the hood.
+            </p>
+            <div class="philosophy-pillars">
+              <div class="pillar-item">
+                <span class="mono-label accent-blue-text">01 // INTERFACE</span>
+                <span>Clarity, typographic rhythm, and low-friction user flows.</span>
+              </div>
+              <div class="pillar-item">
+                <span class="mono-label accent-blue-text">02 // SYSTEM</span>
+                <span>Reliable state, local-first storage, and verifiable AI logic.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 03 — WHAT I WORK WITH (EXPERTISE: Stationary Orbital Constellation + Accordion)
+         ===================================================================== -->
+    <section class="section-dark expertise-section" id="expertise" data-theme-section="dark" data-chapter="03" data-chapter-label="WHAT I WORK WITH">
+      <div class="container">
+        <div class="expertise-top-grid reveal-on-scroll">
+          <div class="expertise-header-copy">
+            <span class="mono-label">03 // WHAT I WORK WITH</span>
+            <p class="story-phrase-reveal" aria-hidden="true">
+              <span class="story-phrase-mask"><span class="story-phrase-text">I DESIGN EXPERIENCES.</span></span>
+            </p>
+            <h2 class="section-title-lg">Four disciplines,<br/>one unified practice.</h2>
+            <p class="section-sub-copy">
+              Select a node on the constellation or expand any discipline below to inspect focus areas and project connections.
+            </p>
+
+            <!-- Active Constellation Node Readout -->
+            <div class="constellation-readout" id="constellationReadout" aria-live="polite">
+              <div class="constellation-readout-head">
+                <span class="mono-label accent-blue-text" id="constNodeIndex">01 // FRONTEND ENGINEERING</span>
+                <span class="mono-label muted" id="constNodeProjects">LINKED: ONCOPULSE · CATCHUP</span>
+              </div>
+              <p class="constellation-desc" id="constNodeDesc">
+                Responsive interfaces, modular component architecture, and full-stack web applications built for clarity and speed.
+              </p>
+              <div class="constellation-skills" id="constNodeSkills">
+                <span>Responsive Interfaces</span>
+                <span>Component Architecture</span>
+                <span>Full-Stack Web Apps</span>
+                <span>Interactive Experiences</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stationary Orbital Constellation with 4 Selectable Capability Nodes -->
+          <div class="expertise-constellation-wrap">
+            <svg class="expertise-orbital-svg" viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive capability constellation with four selectable disciplines">
+              <rect x="52" y="52" width="336" height="336" stroke="#242730" stroke-width="1"/>
+              <line x1="220" y1="24" x2="220" y2="416" stroke="#2A2D36" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="24" y1="220" x2="416" y2="220" stroke="#2A2D36" stroke-width="1" stroke-dasharray="4 4"/>
+
+              <!-- Rotating Orbital Rings (fixed center, zero cursor displacement) -->
+              <g class="orbit-ring-outer">
+                <circle cx="220" cy="220" r="168" stroke="#353945" stroke-width="1"/>
+                <circle cx="220" cy="52" r="3.5" fill="#547BFF" fill-opacity="0.7"/>
+              </g>
+              <g class="orbit-ring-inner">
+                <circle cx="220" cy="220" r="114" stroke="#547BFF" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="6 6"/>
+                <circle cx="106" cy="220" r="3" fill="#D7FF64" fill-opacity="0.8"/>
+              </g>
+
+              <!-- Central Core -->
+              <circle cx="220" cy="220" r="26" fill="#191B20" stroke="#547BFF" stroke-width="1.2"/>
+              <circle cx="220" cy="220" r="4" fill="#D7FF64"/>
+            </svg>
+
+            <!-- 4 Accessible Interactive Constellation Nodes -->
+            <button type="button" class="constellation-node node-pos-1 is-active" data-const-node="frontend" aria-pressed="true">
+              <span class="node-dot"></span>
+              <span class="node-label mono-label">01 Frontend</span>
+            </button>
+            <button type="button" class="constellation-node node-pos-2" data-const-node="uiux" aria-pressed="false">
+              <span class="node-dot"></span>
+              <span class="node-label mono-label">02 UI/UX</span>
+            </button>
+            <button type="button" class="constellation-node node-pos-3" data-const-node="agentic" aria-pressed="false">
+              <span class="node-dot"></span>
+              <span class="node-label mono-label">03 Agentic AI</span>
+            </button>
+            <button type="button" class="constellation-node node-pos-4" data-const-node="systems" aria-pressed="false">
+              <span class="node-dot"></span>
+              <span class="node-label mono-label">04 Systems</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="expertise-list" id="expertiseList">
+          <!-- 01: Frontend Engineering -->
+          <article class="expertise-row is-open" data-expertise="frontend">
+            <button type="button" class="expertise-trigger" aria-expanded="true" aria-controls="exp-panel-1">
+              <span class="exp-num mono-label">01</span>
+              <span class="exp-name">Frontend Engineering</span>
+              <span class="exp-summary mono-label muted">INTERFACES · ARCHITECTURE · FULL-STACK</span>
+              <span class="exp-toggle-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="expertise-panel" id="exp-panel-1">
+              <div class="expertise-panel-inner">
+                <ul class="exp-points">
+                  <li>Responsive interfaces</li>
+                  <li>Component architecture</li>
+                  <li>Full-stack web application development</li>
+                  <li>Interactive experiences</li>
+                </ul>
+                <div class="exp-diagram" aria-hidden="true">
+                  <svg viewBox="0 0 220 90" fill="none">
+                    <rect x="6" y="10" width="208" height="70" stroke="#353945"/>
+                    <rect x="16" y="20" width="56" height="50" stroke="#547BFF"/>
+                    <rect x="82" y="20" width="122" height="20" fill="#191B20" stroke="#353945"/>
+                    <rect x="82" y="48" width="56" height="22" fill="#547BFF" fill-opacity="0.2" stroke="#547BFF"/>
+                    <rect x="148" y="48" width="56" height="22" stroke="#D7FF64" stroke-opacity="0.7"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: UI/UX Design -->
+          <article class="expertise-row" data-expertise="uiux">
+            <button type="button" class="expertise-trigger" aria-expanded="false" aria-controls="exp-panel-2">
+              <span class="exp-num mono-label">02</span>
+              <span class="exp-name">UI/UX Design</span>
+              <span class="exp-summary mono-label muted">FLOWS · SYSTEMS · ACCESSIBILITY</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel" id="exp-panel-2" hidden>
+              <div class="expertise-panel-inner">
+                <ul class="exp-points">
+                  <li>User flows</li>
+                  <li>Interface design</li>
+                  <li>Design systems</li>
+                  <li>Typography and visual hierarchy</li>
+                  <li>Usability and accessibility</li>
+                </ul>
+                <div class="exp-diagram" aria-hidden="true">
+                  <svg viewBox="0 0 220 90" fill="none">
+                    <line x1="20" y1="20" x2="200" y2="20" stroke="#353945" stroke-dasharray="3 3"/>
+                    <line x1="20" y1="70" x2="200" y2="70" stroke="#353945" stroke-dasharray="3 3"/>
+                    <circle cx="50" cy="45" r="14" stroke="#547BFF"/>
+                    <line x1="64" y1="45" x2="96" y2="45" stroke="#F1EFE8"/>
+                    <rect x="96" y="31" width="28" height="28" stroke="#D7FF64"/>
+                    <line x1="124" y1="45" x2="156" y2="45" stroke="#F1EFE8"/>
+                    <polygon points="170,30 186,60 154,60" stroke="#547BFF"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: Agentic AI -->
+          <article class="expertise-row" data-expertise="agentic">
+            <button type="button" class="expertise-trigger" aria-expanded="false" aria-controls="exp-panel-3">
+              <span class="exp-num mono-label">03</span>
+              <span class="exp-name">Agentic AI</span>
+              <span class="exp-summary mono-label muted">ORCHESTRATION · TOOL CALLING · MEMORY</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel" id="exp-panel-3" hidden>
+              <div class="expertise-panel-inner">
+                <ul class="exp-points">
+                  <li>Multi-agent orchestration</li>
+                  <li>AI-powered applications</li>
+                  <li>Tool calling and workflow automation</li>
+                  <li>Persistent memory systems</li>
+                  <li>Intelligent reporting</li>
+                </ul>
+                <div class="exp-diagram" aria-hidden="true">
+                  <svg viewBox="0 0 220 90" fill="none">
+                    <circle cx="110" cy="45" r="12" fill="#547BFF" fill-opacity="0.2" stroke="#547BFF"/>
+                    <circle cx="40" cy="24" r="7" stroke="#F1EFE8"/>
+                    <circle cx="40" cy="66" r="7" stroke="#F1EFE8"/>
+                    <circle cx="180" cy="24" r="7" stroke="#D7FF64"/>
+                    <circle cx="180" cy="66" r="7" stroke="#F1EFE8"/>
+                    <line x1="47" y1="26" x2="98" y2="42" stroke="#353945"/>
+                    <line x1="47" y1="64" x2="98" y2="48" stroke="#353945"/>
+                    <line x1="122" y1="42" x2="173" y2="26" stroke="#547BFF"/>
+                    <line x1="122" y1="48" x2="173" y2="64" stroke="#353945"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Systems & Experimentation -->
+          <article class="expertise-row" data-expertise="systems">
+            <button type="button" class="expertise-trigger" aria-expanded="false" aria-controls="exp-panel-4">
+              <span class="exp-num mono-label">04</span>
+              <span class="exp-name">Systems &amp; Experimentation</span>
+              <span class="exp-summary mono-label muted">ANDROID · LOCAL-FIRST · PRIVACY</span>
+              <span class="exp-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="expertise-panel" id="exp-panel-4" hidden>
+              <div class="expertise-panel-inner">
+                <ul class="exp-points">
+                  <li>Native Android utilities</li>
+                  <li>Local-first architecture</li>
+                  <li>Data persistence</li>
+                  <li>Privacy-conscious development</li>
+                  <li>Cybersecurity experimentation</li>
+                </ul>
+                <div class="exp-diagram" aria-hidden="true">
+                  <svg viewBox="0 0 220 90" fill="none">
+                    <rect x="30" y="16" width="160" height="58" stroke="#353945"/>
+                    <rect x="44" y="28" width="44" height="34" stroke="#D7FF64"/>
+                    <line x1="102" y1="36" x2="172" y2="36" stroke="#547BFF" stroke-width="2"/>
+                    <line x1="102" y1="48" x2="156" y2="48" stroke="#777777"/>
+                    <line x1="102" y1="58" x2="140" y2="58" stroke="#777777"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 04 — WHAT I'VE BUILT (SELECTED WORK: Horizontal Desktop Journey + Vertical Mobile)
+         ===================================================================== -->
+    <section class="section-light work-section" id="work" data-theme-section="light" data-chapter="04" data-chapter-label="WHAT I'VE BUILT">
+      <div class="work-journey-track" id="workJourneyTrack">
+        <div class="work-journey-sticky">
+          <div class="container">
+            <div class="work-header reveal-on-scroll">
+              <div>
+                <span class="mono-label">04 // SELECTED WORK</span>
+                <p class="story-phrase-reveal light-phrase" aria-hidden="true">
+                  <span class="story-phrase-mask"><span class="story-phrase-text">I ENGINEER SYSTEMS.</span></span>
+                </p>
+                <h2 class="section-title-lg">Three individual systems,<br/>built from first principles.</h2>
+              </div>
+
+              <div class="work-journey-controls">
+                <span class="mono-label muted">INDIVIDUAL PROJECTS · 01 — 03</span>
+                <div class="work-nav-cluster" aria-label="Project panel navigation">
+                  <span class="mono-label accent-blue-text" id="workCounter">01 / 03</span>
+                  <button type="button" class="work-step-btn" id="workPrevBtn" aria-label="Previous project">←</button>
+                  <button type="button" class="work-step-btn" id="workNextBtn" aria-label="Next project">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-horizontal-viewport">
+            <div class="work-horizontal-track" id="workHorizontalTrack">
+
+              <!-- PROJECT 01 — GUILD (Visual LEFT, Information RIGHT) -->
+              <article class="project-story-panel" id="project-guild" data-project-id="guild" data-project-index="0">
+                <div class="project-story-grid layout-visual-left">
+                  <div class="project-story-visual project-reveal-mask">
+                    <div class="guild-arch-panel">
+                      <div class="arch-panel-head">
+                        <span class="mono-label">OPENSWARM // PEER-TO-PEER ARCHITECTURE</span>
+                        <span class="mono-label accent-lime-dark">SQLITE MEMORY</span>
+                      </div>
+                      <svg class="guild-arch-svg" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guild multi-agent architecture diagram showing Planner, Builder, Reviewer, Observer, Packager, Shared Message Bus, SQLite Guild Memory, and Streamlit Dashboard">
+                        <rect x="16" y="16" width="96" height="46" fill="#191B20" stroke="#547BFF" stroke-width="1.4"/>
+                        <text x="64" y="43" text-anchor="middle" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">Planner</text>
+
+                        <rect x="124" y="16" width="96" height="46" fill="#191B20" stroke="#353945" stroke-width="1.4"/>
+                        <text x="172" y="43" text-anchor="middle" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">Builder</text>
+
+                        <rect x="232" y="16" width="96" height="46" fill="#191B20" stroke="#353945" stroke-width="1.4"/>
+                        <text x="280" y="43" text-anchor="middle" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">Reviewer</text>
+
+                        <rect x="340" y="16" width="96" height="46" fill="#191B20" stroke="#353945" stroke-width="1.4"/>
+                        <text x="388" y="43" text-anchor="middle" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">Observer</text>
+
+                        <rect x="448" y="16" width="96" height="46" fill="#191B20" stroke="#353945" stroke-width="1.4"/>
+                        <text x="496" y="43" text-anchor="middle" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600">Packager</text>
+
+                        <line x1="64" y1="62" x2="64" y2="108" stroke="#547BFF" stroke-width="1.5"/>
+                        <line x1="172" y1="62" x2="172" y2="108" stroke="#547BFF" stroke-width="1.5"/>
+                        <line x1="280" y1="62" x2="280" y2="108" stroke="#547BFF" stroke-width="1.5"/>
+                        <line x1="388" y1="62" x2="388" y2="108" stroke="#D7FF64" stroke-width="1.5"/>
+                        <line x1="496" y1="62" x2="496" y2="108" stroke="#547BFF" stroke-width="1.5"/>
+
+                        <rect x="16" y="108" width="528" height="42" fill="#547BFF" fill-opacity="0.16" stroke="#547BFF" stroke-width="1.5"/>
+                        <text x="280" y="133" text-anchor="middle" fill="#F1EFE8" font-family="DM Mono, monospace" font-size="12" font-weight="500">SHARED PEER-TO-PEER MESSAGE BUS</text>
+
+                        <line x1="146" y1="150" x2="146" y2="194" stroke="#D7FF64" stroke-width="1.5"/>
+                        <line x1="414" y1="150" x2="414" y2="194" stroke="#547BFF" stroke-width="1.5"/>
+
+                        <rect x="16" y="194" width="256" height="88" fill="#191B20" stroke="#D7FF64" stroke-width="1.3"/>
+                        <text x="32" y="218" fill="#D7FF64" font-family="DM Mono, monospace" font-size="10">SQLITE GUILD MEMORY</text>
+                        <text x="32" y="240" fill="#F1EFE8" font-family="DM Sans, sans-serif" font-size="12">• Agent performance tracking</text>
+                        <text x="32" y="260" fill="#F1EFE8" font-family="DM Sans, sans-serif" font-size="12">• Dynamic confidence tiers</text>
+
+                        <rect x="288" y="194" width="256" height="88" fill="#191B20" stroke="#547BFF" stroke-width="1.3"/>
+                        <text x="304" y="218" fill="#547BFF" font-family="DM Mono, monospace" font-size="10">STREAMLIT DASHBOARD</text>
+                        <text x="304" y="240" fill="#F1EFE8" font-family="DM Sans, sans-serif" font-size="12">• Inspect live agent profiles</text>
+                        <text x="304" y="260" fill="#F1EFE8" font-family="DM Sans, sans-serif" font-size="12">• Override tiers &amp; behavior</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="project-story-info">
+                    <div class="project-story-meta">
+                      <span class="project-big-num">01</span>
+                      <div>
+                        <span class="mono-label muted">MULTI-AGENT AI</span>
+                        <span class="project-status status-completed">COMPLETED</span>
+                      </div>
+                    </div>
+
+                    <h3 class="project-story-title">GUILD</h3>
+                    <p class="project-story-text"><strong>Problem:</strong> Single-prompt AI code generators lack persistent memory across sessions, repeat mistakes and frequently restart from zero.</p>
+                    <p class="project-story-text"><strong>Contribution:</strong> Built a self-organizing multi-agent swarm with Planner, Builder, Reviewer, Observer and Packager agents communicating through a shared message bus, paired with persistent SQLite Guild Memory, confidence tiers, and a Streamlit dashboard.</p>
+
+                    <div class="tech-list">
+                      <span>OpenSwarm</span>
+                      <span>Python</span>
+                      <span>OpenAI API</span>
+                      <span>SQLite</span>
+                      <span>Streamlit</span>
+                      <span>Docker</span>
+                    </div>
+
+                    <div class="project-story-actions">
+                      <button type="button" class="btn-explore-project" data-explore-project="guild">
+                        <span>Explore Project</span>
+                        <span>→</span>
+                      </button>
+                      <a href="#project-guild" class="project-link-btn" data-repo-placeholder="GITHUB_GUILD_URL" data-project-name="Guild">
+                        <span>GitHub</span>
+                        <span class="mono-label muted">[URL]</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 02 — ONCOPULSE (Information LEFT, Visual RIGHT) -->
+              <article class="project-story-panel" id="project-oncopulse" data-project-id="oncopulse" data-project-index="1">
+                <div class="project-story-grid layout-info-left">
+                  <div class="project-story-info">
+                    <div class="project-story-meta">
+                      <span class="project-big-num">02</span>
+                      <div>
+                        <span class="mono-label muted">HEALTH TECH · UI/UX</span>
+                        <span class="project-status status-completed">COMPLETED</span>
+                      </div>
+                    </div>
+
+                    <h3 class="project-story-title">ONCOPULSE</h3>
+                    <p class="project-story-text"><strong>Problem:</strong> Oncology patients and caregivers may struggle to consistently track daily health metrics and communicate useful updates to clinicians between appointments.</p>
+                    <p class="project-story-text"><strong>Contribution:</strong> Designed clinical tracking workflows and UI/UX screens, developed a deterministic rule-based reporting architecture, and considered clinical safety, privacy and usability.</p>
+
+                    <div class="tech-list">
+                      <span>Python</span>
+                      <span>JavaScript</span>
+                      <span>React</span>
+                      <span>Rule-based reporting</span>
+                    </div>
+
+                    <div class="project-story-actions">
+                      <button type="button" class="btn-explore-project" data-explore-project="oncopulse">
+                        <span>Explore Project</span>
+                        <span>→</span>
+                      </button>
+                      <a href="#project-oncopulse" class="project-link-btn" data-repo-placeholder="GITHUB_ONCOPULSE_URL" data-project-name="OncoPulse">
+                        <span>GitHub</span>
+                        <span class="mono-label muted">[URL]</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="project-story-visual project-reveal-mask">
+                    <div class="clinical-story-panel">
+                      <div class="clinical-mini-head">
+                        <span class="mono-label">CLINICAL TRACKING INTERFACE // ILLUSTRATIVE</span>
+                        <span class="clinical-safety-note">REPORTING AID ONLY</span>
+                      </div>
+
+                      <div class="vitals-matrix-lg">
+                        <div class="vital-cell">
+                          <span class="vital-name">Hydration</span>
+                          <span class="vital-val">Daily Log</span>
+                        </div>
+                        <div class="vital-cell">
+                          <span class="vital-name">Temperature</span>
+                          <span class="vital-val vital-flag">Rule Check</span>
+                        </div>
+                        <div class="vital-cell">
+                          <span class="vital-name">Blood Pressure</span>
+                          <span class="vital-val">Systolic / Diastolic</span>
+                        </div>
+                        <div class="vital-cell">
+                          <span class="vital-name">Oxygen Saturation</span>
+                          <span class="vital-val">SpO2 %</span>
+                        </div>
+                        <div class="vital-cell">
+                          <span class="vital-name">Symptom Logging</span>
+                          <span class="vital-val">Structured Entry</span>
+                        </div>
+                        <div class="vital-cell">
+                          <span class="vital-name">Visit Summary</span>
+                          <span class="vital-val">Clinician Brief</span>
+                        </div>
+                      </div>
+
+                      <div class="clinical-alert-box">
+                        <span class="alert-indicator">DETERMINISTIC RULE-BASED REPORTING FLAG</span>
+                        <p>Highlights threshold patterns for clinician review between appointments. Does not diagnose or replace medical judgment.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 03 — CATCHUP (Visual LEFT, Information RIGHT) -->
+              <article class="project-story-panel" id="project-catchup" data-project-id="catchup" data-project-index="2">
+                <div class="project-story-grid layout-visual-left">
+                  <div class="project-story-visual project-reveal-mask">
+                    <div class="catchup-story-panel">
+                      <div class="phone-device phone-dark" id="catchupPhoneMockup">
+                        <div class="phone-notch" aria-hidden="true"></div>
+                        <div class="phone-screen">
+                          <div class="phone-app-header">
+                            <strong>CatchUp Digest</strong>
+                            <span class="phone-wip-tag">IN PROGRESS</span>
+                          </div>
+                          <div class="phone-digest-card">
+                            <span class="mono-label">WHITELISTED GROUP DIGEST</span>
+                            <p>• Assignment deadline &amp; room update extracted</p>
+                            <p>• Community announcement noise filtered out</p>
+                          </div>
+                          <div class="phone-pipeline-list">
+                            <div class="phone-pipe-item"><span class="pipe-dot"></span><span>Group Whitelisting Active</span></div>
+                            <div class="phone-pipe-item"><span class="pipe-dot"></span><span>Room Local Storage</span></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Visual Sequence Strip -->
+                      <div class="catchup-sequence-strip">
+                        <span class="mono-label">Notification received</span>
+                        <span class="seq-arrow">→</span>
+                        <span class="mono-label">Local storage</span>
+                        <span class="seq-arrow">→</span>
+                        <span class="mono-label accent-blue-text">Digest generated</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="project-story-info">
+                    <div class="project-story-meta">
+                      <span class="project-big-num">03</span>
+                      <div>
+                        <span class="mono-label muted">NATIVE ANDROID · AI</span>
+                        <span class="project-status status-in-progress">IN PROGRESS</span>
+                      </div>
+                    </div>
+
+                    <h3 class="project-story-title">CATCHUP</h3>
+                    <p class="project-story-text"><strong>Problem:</strong> Important instructions, links and media get buried in busy class WhatsApp groups with dozens of daily messages.</p>
+                    <p class="project-story-text"><strong>Contribution:</strong> Built a standalone native Android application with background notification listening, local storage, Gemini-powered digests, group filtering and light/dark modes.</p>
+
+                    <div class="tech-list">
+                      <span>Native Android</span>
+                      <span>NotificationListenerService</span>
+                      <span>Room</span>
+                      <span>Gemini 2.5 Flash</span>
+                    </div>
+
+                    <div class="project-story-actions">
+                      <button type="button" class="btn-explore-project" data-explore-project="catchup">
+                        <span>Explore Project</span>
+                        <span>→</span>
+                      </button>
+                      <button type="button" class="project-detail-btn" id="btnTogglePhoneTheme" aria-pressed="false">
+                        <span>Light / Dark</span>
+                        <span>◐</span>
+                      </button>
+                      <a href="#project-catchup" class="project-link-btn" data-repo-placeholder="GITHUB_CATCHUP_URL" data-project-name="CatchUp">
+                        <span>GitHub</span>
+                        <span class="mono-label muted">[URL]</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 05 — HOW I BUILD (THE BUILD LOOP: 5-Stage Evolving SVG)
+         ===================================================================== -->
+    <section class="section-dark build-loop-section" id="build-loop" data-theme-section="dark" data-chapter="05" data-chapter-label="HOW I BUILD">
+      <div class="build-loop-scroll-track" id="buildLoopTrack">
+        <div class="build-loop-sticky">
+          <div class="container build-loop-container">
+            <div class="build-loop-header">
+              <div>
+                <span class="mono-label">05 // HOW I BUILD</span>
+                <p class="story-phrase-reveal" aria-hidden="true">
+                  <span class="story-phrase-mask"><span class="story-phrase-text">I BUILD INTELLIGENCE.</span></span>
+                </p>
+                <h2 class="build-loop-title">THE BUILD LOOP — FROM IDEA TO WORKING SYSTEM.</h2>
+              </div>
+              <div class="build-loop-progress-readout">
+                <span class="mono-label" id="buildLoopStageTag">STAGE 01 // IDEA</span>
+                <div class="loop-progress-bar-wrap" aria-hidden="true">
+                  <div class="loop-progress-bar-fill" id="loopProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="build-loop-body">
+              <!-- Consistent Evolving SVG Coordinate System (Builds cleanly without overlap) -->
+              <div class="build-loop-canvas" data-stage="0" id="buildLoopCanvas">
+                <svg class="build-loop-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evolving Build Loop diagram from Idea to Evolve">
+                  <!-- Fixed Baseline Reference Grid -->
+                  <rect x="20" y="20" width="380" height="300" stroke="#22252E" stroke-width="1"/>
+                  <line x1="210" y1="20" x2="210" y2="320" stroke="#1C1F27" stroke-width="1"/>
+                  <line x1="20" y1="170" x2="400" y2="170" stroke="#1C1F27" stroke-width="1"/>
+
+                  <!-- Stage 01: IDEA (Single lime origin point + circular structure) -->
+                  <g class="loop-step step-1">
+                    <circle cx="210" cy="170" r="32" stroke="#547BFF" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <circle cx="210" cy="170" r="7" fill="#D7FF64"/>
+                  </g>
+
+                  <!-- Stage 02: DESIGN (Structured composition: outer frame & alignment axes) -->
+                  <g class="loop-step step-2">
+                    <rect x="86" y="66" width="248" height="208" stroke="#F1EFE8" stroke-opacity="0.45" stroke-width="1.2"/>
+                    <line x1="86" y1="106" x2="334" y2="106" stroke="#F1EFE8" stroke-opacity="0.25" stroke-width="1"/>
+                    <line x1="158" y1="106" x2="158" y2="274" stroke="#547BFF" stroke-opacity="0.4" stroke-width="1"/>
+                  </g>
+
+                  <!-- Stage 03: ENGINEER (Organized corner nodes & orthogonal paths) -->
+                  <g class="loop-step step-3">
+                    <rect x="74" y="54" width="24" height="24" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                    <rect x="322" y="54" width="24" height="24" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                    <rect x="74" y="262" width="24" height="24" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                    <rect x="322" y="262" width="24" height="24" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                    <line x1="98" y1="66" x2="196" y2="156" stroke="#547BFF" stroke-opacity="0.6" stroke-width="1.2"/>
+                    <line x1="322" y1="66" x2="224" y2="156" stroke="#547BFF" stroke-opacity="0.6" stroke-width="1.2"/>
+                    <line x1="98" y1="274" x2="196" y2="184" stroke="#547BFF" stroke-opacity="0.6" stroke-width="1.2"/>
+                    <line x1="322" y1="274" x2="224" y2="184" stroke="#547BFF" stroke-opacity="0.6" stroke-width="1.2"/>
+                  </g>
+
+                  <!-- Stage 04: INTELLIGENCE (Coordinating decision nodes & curved pathways) -->
+                  <g class="loop-step step-4">
+                    <path d="M86,170 Q148,118 210,170 T334,170" stroke="#D7FF64" stroke-width="1.4" stroke-dasharray="5 3"/>
+                    <circle cx="86" cy="170" r="6" fill="#191B20" stroke="#D7FF64" stroke-width="1.5"/>
+                    <circle cx="334" cy="170" r="6" fill="#191B20" stroke="#D7FF64" stroke-width="1.5"/>
+                    <circle cx="210" cy="66" r="6" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                    <circle cx="210" cy="274" r="6" fill="#191B20" stroke="#547BFF" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Stage 05: EVOLVE (Expanded adaptive outer orbital network) -->
+                  <g class="loop-step step-5">
+                    <circle cx="210" cy="170" r="142" stroke="#D7FF64" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 4"/>
+                    <circle cx="210" cy="28" r="5" fill="#D7FF64"/>
+                    <circle cx="352" cy="170" r="5" fill="#547BFF"/>
+                    <circle cx="68" cy="170" r="5" fill="#547BFF"/>
+                    <circle cx="210" cy="312" r="5" fill="#D7FF64"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Stage Selector & Descriptions -->
+              <div class="build-loop-stages" role="tablist" aria-label="Build Loop Stages">
+                <button type="button" class="loop-stage-btn active" data-stage-index="0" role="tab" aria-selected="true">
+                  <span class="mono-label">01</span>
+                  <div class="stage-btn-copy">
+                    <strong>IDEA</strong>
+                    <span>A focused problem reduced to its core point of leverage.</span>
+                  </div>
+                </button>
+                <button type="button" class="loop-stage-btn" data-stage-index="1" role="tab" aria-selected="false">
+                  <span class="mono-label">02</span>
+                  <div class="stage-btn-copy">
+                    <strong>DESIGN</strong>
+                    <span>Layout boundaries, visual hierarchy, and human-centered flow.</span>
+                  </div>
+                </button>
+                <button type="button" class="loop-stage-btn" data-stage-index="2" role="tab" aria-selected="false">
+                  <span class="mono-label">03</span>
+                  <div class="stage-btn-copy">
+                    <strong>ENGINEER</strong>
+                    <span>Modular components, state contracts, and clean data pathways.</span>
+                  </div>
+                </button>
+                <button type="button" class="loop-stage-btn" data-stage-index="3" role="tab" aria-selected="false">
+                  <span class="mono-label">04</span>
+                  <div class="stage-btn-copy">
+                    <strong>INTELLIGENCE</strong>
+                    <span>Agent routing, deterministic checks, and persistent memory.</span>
+                  </div>
+                </button>
+                <button type="button" class="loop-stage-btn" data-stage-index="4" role="tab" aria-selected="false">
+                  <span class="mono-label">05</span>
+                  <div class="stage-btn-copy">
+                    <strong>EVOLVE</strong>
+                    <span>Elements assemble into a cohesive, practical software product.</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 06 — EXPERIMENTATION (INTERACTIVE LAB)
+         ===================================================================== -->
+    <section class="section-dark-alt lab-section" id="lab" data-theme-section="dark" data-chapter="06" data-chapter-label="EXPERIMENTATION">
+      <div class="container">
+        <div class="section-header-split reveal-on-scroll">
+          <div>
+            <span class="mono-label">LAB // INTERACTIVE SYSTEMS</span>
+            <h2 class="section-title-lg">Design tokens &amp;<br/>agentic execution.</h2>
+          </div>
+          <p class="section-sub-copy">
+            Live CSS token computation with real WCAG contrast math on the left; deterministic multi-stage agent simulation on the right.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Design System & Token Explorer -->
+          <div class="lab-module" id="tokenTunerPanel">
+            <div class="lab-module-head">
+              <div>
+                <span class="mono-label">MODULE 01 // DESIGN SYSTEM</span>
+                <h3>UI/UX Token Explorer</h3>
+              </div>
+              <span class="mono-label accent-blue-text">LIVE CSS</span>
+            </div>
+
+            <div class="tuner-controls-grid">
+              <div class="tuner-group">
+                <div class="tuner-label-row">
+                  <span class="mono-label">SURFACE PALETTE</span>
+                  <span class="mono-label muted" id="currentThemeLabel">Editorial Blue</span>
+                </div>
+                <div class="tuner-btn-row">
+                  <button type="button" class="tuner-opt-btn active" data-theme="blue">Cobalt Blue</button>
+                  <button type="button" class="tuner-opt-btn" data-theme="lime">Signal Lime</button>
+                  <button type="button" class="tuner-opt-btn" data-theme="obsidian">Paper &amp; Ink</button>
+                </div>
+              </div>
+
+              <div class="tuner-group">
+                <div class="tuner-label-row">
+                  <span class="mono-label">BORDER RADIUS</span>
+                  <span class="mono-label muted" id="currentRadiusLabel">4px</span>
+                </div>
+                <div class="tuner-btn-row" id="radiusToggleGroup">
+                  <button type="button" class="tuner-opt-btn" data-radius="0px">0px (Sharp)</button>
+                  <button type="button" class="tuner-opt-btn active" data-radius="4px">4px (Editorial)</button>
+                  <button type="button" class="tuner-opt-btn" data-radius="12px">12px (Soft)</button>
+                </div>
+              </div>
+
+              <div class="tuner-group">
+                <div class="tuner-label-row">
+                  <span class="mono-label">PADDING DENSITY</span>
+                  <span class="mono-label muted" id="currentDensityLabel">Comfortable</span>
+                </div>
+                <div class="tuner-btn-row" id="densityToggleGroup">
+                  <button type="button" class="tuner-opt-btn" data-density="compact">Compact</button>
+                  <button type="button" class="tuner-opt-btn active" data-density="comfortable">Comfortable</button>
+                  <button type="button" class="tuner-opt-btn" data-density="spacious">Spacious</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Preview Component -->
+            <div class="tuner-preview-stage">
+              <div class="live-token-card" id="liveTunableCard">
+                <div class="token-card-top">
+                  <span class="token-badge" id="tunableBadge">SYSTEM COMPONENT</span>
+                  <span class="mono-label muted">v2.0</span>
+                </div>
+                <h4>Adaptive Interface Module</h4>
+                <p>Updates surface polarity, corner geometry, spacing rhythm, and contrast ratio in real time.</p>
+                <button type="button" class="token-action-btn" id="tunableBtn">Verify State</button>
+              </div>
+            </div>
+
+            <!-- Computed CSS Output + Copy -->
+            <div class="token-code-box">
+              <div class="code-box-head">
+                <span class="mono-label muted">COMPUTED CSS VARIABLES</span>
+                <button type="button" class="btn-copy-small" id="btnCopyTokens">Copy CSS</button>
+              </div>
+              <pre class="token-pre" id="tokenCodePre"><span id="codeTokenBg">--surface-bg: #191B20;</span>
+<span id="codeTokenText">--surface-fg: #F1EFE8;</span>
+<span id="codeTokenAccent">--accent-color: #547BFF;</span>
+<span id="codeTokenRadius">--border-radius: 4px;</span>
+<span id="codeTokenPadding">--card-padding: 1.5rem;</span></pre>
+            </div>
+
+            <div class="contrast-readout-row">
+              <span class="mono-label muted">COMPUTED WCAG CONTRAST:</span>
+              <span class="contrast-result-badge" id="wcagBadge">Calculating...</span>
+            </div>
+          </div>
+
+          <!-- Right: Agent Execution Simulator -->
+          <div class="lab-module" id="agentSimulatorPanel">
+            <div class="lab-module-head">
+              <div>
+                <span class="mono-label">MODULE 02 // SIMULATED PIPELINE</span>
+                <h3>Agent Execution Simulator</h3>
+              </div>
+              <span class="sim-disclaimer-tag">SIMULATION · NO EXTERNAL API</span>
+            </div>
+
+            <div class="sim-controls-row">
+              <select class="sim-select" id="scenarioSelect" aria-label="Select Agent Simulation Scenario">
+                <option value="wireframe">Scenario 1: Parse Wireframe to React Code</option>
+                <option value="clinical">Scenario 2: Audit Clinical Vitals Summary</option>
+                <option value="api-fallback">Scenario 3: Autonomous API Tool Calling &amp; Fallback</option>
+              </select>
+              <button type="button" class="btn-sim-run magnetic-btn" id="btnRunTrace">
+                <span>Run Trace</span>
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+
+            <div class="sim-pipeline-grid">
+              <div class="sim-stage-box" id="stepPlanner">
+                <div class="sim-stage-top">
+                  <span class="mono-label">01</span>
+                  <span class="sim-status-text" id="iconStep1">IDLE</span>
+                </div>
+                <strong>Planner</strong>
+                <span>Deconstructs schema</span>
+              </div>
+              <div class="sim-stage-box" id="stepTool">
+                <div class="sim-stage-top">
+                  <span class="mono-label">02</span>
+                  <span class="sim-status-text" id="iconStep2">IDLE</span>
+                </div>
+                <strong>Tool Router</strong>
+                <span>Dispatches functions</span>
+              </div>
+              <div class="sim-stage-box" id="stepVerifier">
+                <div class="sim-stage-top">
+                  <span class="mono-label">03</span>
+                  <span class="sim-status-text" id="iconStep3">IDLE</span>
+                </div>
+                <strong>Verifier</strong>
+                <span>Deterministic checks</span>
+              </div>
+            </div>
+
+            <div class="sim-terminal">
+              <div class="sim-terminal-head">
+                <span class="mono-label muted">TRACE STREAM (DETERMINISTIC SIMULATION)</span>
+                <button type="button" class="btn-copy-small" id="btnCopyTrace">Copy Trace</button>
+              </div>
+              <div class="sim-terminal-body" id="terminalLog" aria-live="polite">
+                <div class="log-entry">
+                  <span class="log-ts">[00:00.00]</span>
+                  <span class="log-level info">READY</span>
+                  <span class="log-txt">Select a scenario and trigger Run Trace to inspect simulated stage outputs.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 07 — WHERE I'VE LEARNED (EXPERIENCE, CERTIFICATIONS & EDUCATION)
+         ===================================================================== -->
+    <section class="section-light experience-section" id="experience" data-theme-section="light" data-chapter="07" data-chapter-label="WHERE I'VE LEARNED">
+      <div class="container">
+        <div class="section-kicker reveal-on-scroll">
+          <span class="mono-label">06 // EXPERIENCE &amp; CREDENTIALS</span>
+          <span class="mono-label muted">PRACTICE &amp; FOUNDATIONS</span>
+        </div>
+
+        <!-- Professional Experience First -->
+        <div class="exp-block reveal-on-scroll">
+          <h2 class="section-title-md">Experience</h2>
+
+          <div class="timeline-entry">
+            <div class="timeline-meta">
+              <span class="mono-label accent-blue-text">JANUARY 2026 – MAY 2026</span>
+              <span class="mono-label muted">REMOTE · INTERNSHIP</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-role-row">
+                <h3>Bexra</h3>
+                <span class="role-title">Frontend &amp; UI/UX Designer</span>
+              </div>
+              <ul class="responsibility-list">
+                <li>Designed intuitive UI/UX for a multi-archetype business diagnostic platform across SaaS, e-commerce, and freelancing.</li>
+                <li>Created user flows and interactive questionnaires to streamline complex organizational data collection.</li>
+                <li>Developed responsive frontend components translating Figma design systems directly into functional code.</li>
+                <li>Built visual dashboards and layouts to display real-time metric analysis, bottleneck diagnosis, and roadmaps.</li>
+                <li>Standardized design components and visual hierarchy to minimize user friction across multi-step assessments.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications Grouped Compactly -->
+        <div class="certs-block reveal-on-scroll">
+          <h2 class="section-title-md">Certifications</h2>
+
+          <div class="certs-grid">
+            <div class="cert-group">
+              <h3 class="mono-label cert-cat-title">CLOUD &amp; INFRASTRUCTURE</h3>
+              <ul class="cert-list">
+                <li>
+                  <strong>AWS Cloud Practitioner Essentials</strong>
+                  <span>AWS Training &amp; Certification · October 28, 2026</span>
+                </li>
+                <li>
+                  <strong>Oracle Cloud Infrastructure Certified Foundations Associate</strong>
+                  <span>Oracle University · August 17, 2026 – August 17, 2028</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cert-group">
+              <h3 class="mono-label cert-cat-title">AI &amp; DATABASES</h3>
+              <ul class="cert-list">
+                <li>
+                  <strong>Oracle Cloud Infrastructure Certified AI Foundations Associate</strong>
+                  <span>Oracle University · August 18, 2026 – August 18, 2028</span>
+                </li>
+                <li>
+                  <strong>Oracle AI Database Certified Foundations Associate</strong>
+                  <span>Oracle University · August 20, 2026 – August 20, 2028</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cert-group">
+              <h3 class="mono-label cert-cat-title">GOOGLE CLOUD SKILL BADGES</h3>
+              <ul class="cert-list compact-badges">
+                <li>Create Your First Gemini Enterprise Application</li>
+                <li>Build a Website on Google Cloud</li>
+                <li>Using the Google Cloud Speech API</li>
+                <li>Store, Process, and Manage Data – Command Line</li>
+              </ul>
+            </div>
+
+            <div class="cert-group">
+              <h3 class="mono-label cert-cat-title">CYBERSECURITY &amp; SYSTEMS</h3>
+              <ul class="cert-list">
+                <li>
+                  <strong>Mastercard Cybersecurity Job Simulation</strong>
+                  <span>Forage · May 12, 2026</span>
+                </li>
+                <li>
+                  <strong>Linux Unhatched</strong>
+                  <span>Cisco Networking Academy &amp; NDG · July 16, 2026</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 07 — EDUCATION & PERSONAL INTERESTS (Light Editorial)
+         ===================================================================== -->
+    <section class="section-light education-section" id="education" data-theme-section="light">
+      <div class="container">
+        <div class="edu-split reveal-on-scroll">
+          <div class="edu-col">
+            <span class="mono-label">07 // EDUCATION</span>
+            <h2 class="edu-degree">B.E. Computer Science and Engineering</h2>
+            <p class="mono-label muted">EXPECTED GRADUATION: 2027</p>
+          </div>
+
+          <div class="interests-col">
+            <span class="mono-label">CORE INTERESTS</span>
+            <ul class="interests-editorial-list">
+              <li><span>01</span> Frontend Engineering</li>
+              <li><span>02</span> UI/UX Design</li>
+              <li><span>03</span> Agentic AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CHAPTER 08 — WHAT'S NEXT (CONTACT / CLOSING WITH RETURNING IVORY MOTIF)
+         ===================================================================== -->
+    <section class="section-dark contact-section" id="contact" data-theme-section="dark" data-chapter="08" data-chapter-label="WHAT'S NEXT">
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <!-- Returning Organic Ivory Motif from Chapter 01 -->
+      <div class="contact-ivory-motif" aria-hidden="true">
+        <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68,162 C98,84 198,46 276,78 C346,108 378,196 342,272 C308,342 204,368 124,332 C54,300 38,238 68,162 Z" fill="#F1EFE8" fill-opacity="0.08" stroke="#F1EFE8" stroke-opacity="0.16" stroke-width="1"/>
+          <circle cx="96" cy="108" r="3.5" fill="#547BFF"/>
+          <circle cx="312" cy="242" r="3.5" fill="#D7FF64"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="contact-inner reveal-on-scroll">
+          <span class="mono-label">08 // CONTACT</span>
+          <h2 class="contact-headline">
+            Have an idea?<br/>
+            <span class="accent-blue">Let's build beyond it.</span>
+          </h2>
+          <p class="contact-availability">
+            Open to internships, placements, freelance opportunities and collaborations.
+          </p>
+
+          <div class="contact-email-row">
+            <a href="mailto:tanyashreesm@gmail.com" class="contact-email-link">
+              tanyashreesm@gmail.com
+            </a>
+            <button type="button" class="btn-copy-email magnetic-btn" id="btnCopyEmail">
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="contact-footer-bar">
+            <div class="social-links-row">
+              <a href="https://github.com/Tan-0604" target="_blank" rel="noopener noreferrer" class="social-text-link">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/tanya-shree-s/" target="_blank" rel="noopener noreferrer" class="social-text-link">LinkedIn ↗</a>
+              <a href="https://leetcode.com/u/tanyashree_07/" target="_blank" rel="noopener noreferrer" class="social-text-link">LeetCode ↗</a>
+            </div>
+            <a href="#hero" class="mono-label muted back-to-top">↑ BACK TO TOP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal Overlay -->
+  <div class="project-modal-backdrop" id="projectModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="project-modal">
+      <div class="project-modal-head">
+        <div>
+          <span class="mono-label accent-blue-text" id="modalProjectMeta">PROJECT // 01</span>
+          <h3 class="project-modal-title" id="modalProjectTitle">Project Title</h3>
+        </div>
+        <button type="button" class="btn-modal-close" id="btnCloseProjectModal" aria-label="Close project details">CLOSE [ESC]</button>
+      </div>
+      <div class="project-modal-body" id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Toast Notification Region -->
+  <div class="toast-region" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
